@@ -1,0 +1,31 @@
+# Exemplo de configuracao para transmissor e receptor (Parte 2 - streaming entre dispositivos)
+#
+# Como usar:
+#   1. Copie este arquivo para config.ini:
+#        cp config.ini.example config.ini
+#   2. Em [transmissor], substitua `host` pelo IPv4 real da maquina receptora.
+#   3. Execute:
+#        No receptor:    ./receptor --config config.ini --latencia 40
+#        (ou segundo teste) ./receptor --config config.ini --latencia 200
+#        No transmissor: ./transmissor --config config.ini
+#   Obs.: flags da linha de comando sempre sobrescrevem o valor deste arquivo.
+
+[transmissor]
+# IP ou hostname do computador receptor (obrigatorio; substitua pelo IP real na rede)
+host = 192.168.10.2
+porta = 5000
+# "microfone" para audio real ou "teste" para tom de 440 Hz
+fonte = microfone
+perda = 0.0
+atraso = 0
+# 0 = execucao continua (Ctrl+C para encerrar)
+duracao = 0
+
+[receptor]
+# 0.0.0.0 escuta em todas as interfaces de rede locais
+endereco = 0.0.0.0
+porta = 5000
+# Ajuste para dois valores diferentes nos testes (ex.: 40 e 200 ms)
+latencia = 200
+# 0 = execucao continua (Ctrl+C para encerrar)
+duracao = 0
