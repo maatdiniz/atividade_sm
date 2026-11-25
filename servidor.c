@@ -173,11 +173,11 @@ static void ao_clicar_iniciar(GtkButton *botao, gpointer dados)
     g_free(caps_str);
 
     g_object_set(enc,
-                 "tune", 4 /* zerolatency */,
-                 "speed-preset", preset,
                  "bitrate", (guint)bitrate,
                  "key-int-max", (guint)fps,
                  NULL);
+    gst_util_set_object_arg(G_OBJECT(enc), "tune", "zerolatency");
+    gst_util_set_object_arg(G_OBJECT(enc), "speed-preset", preset);
     g_object_set(parse, "config-interval", -1, NULL);
     g_object_set(mux, "alignment", 7, NULL);
     g_object_set(udp, "host", ip, "port", porta, "sync", FALSE, NULL);
